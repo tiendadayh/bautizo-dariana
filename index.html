@@ -1,6 +1,33 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script>
+(function(){function v(){try{var h=(window.visualViewport&&visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty('--vh',Math.round(h)+'px')}catch(e){}}
+v();addEventListener('resize',v);addEventListener('orientationchange',v);if(window.visualViewport)visualViewport.addEventListener('resize',v);})();
+</script>
+<script>
+/* COMPUTADORA: misma vista del teléfono, centrada */
+(function(){
+  try{
+    if(window.top!==window.self || window.innerWidth<=520 || location.hash==='#movil') return;
+    var d=document.documentElement; d.className+=' vframe';
+    var st=document.createElement('style');
+    st.textContent='html.vframe,html.vframe body{margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 30%,#fbd3e0,#e9a9c0 70%,#d98fab)!important}'+
+      'html.vframe body{display:flex!important;align-items:center;justify-content:center}'+
+      'html.vframe body::before,html.vframe body::after{display:none!important;content:none!important}'+
+      'html.vframe body>*:not(#vf){display:none!important}'+
+      '#vf{border:0;width:min(430px,100vw);height:min(100vh,940px);background:#fbe3ec;box-shadow:0 30px 80px rgba(90,40,60,.45);display:block}'+
+      '@media(min-height:900px){#vf{border-radius:28px}}';
+    document.head.appendChild(st);
+    document.addEventListener('DOMContentLoaded',function(){
+      var f=document.createElement('iframe'); f.id='vf';
+      f.setAttribute('allow','autoplay; clipboard-write; fullscreen');
+      f.src=location.href.split('#')[0]+'#movil';
+      document.body.appendChild(f);
+    });
+  }catch(e){}
+})();
+</script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Invitación Especial de Bautizo | Dariana Carlos Salas</title>
@@ -1582,6 +1609,25 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     }
   
     @media (max-width:520px) { .envelope-card, .envelope-stage { transform:none !important; } }
+  
+    /* ===== CELULAR: botón "Siguiente" siempre visible abajo ===== */
+    @media (max-width:520px) {
+      html, body { height:100% !important; }
+      .invitation-container.visible { inset:0 !important; height:auto !important; bottom:0 !important; }
+      .main-3d-sheet { height:auto !important; min-height:0 !important; }
+      .main-3d-sheet > .step-nav { margin:4px 22px calc(26px + env(safe-area-inset-bottom,0px)) !important; position:relative !important; z-index:30 !important; flex:none !important; }
+      .wait-hint { height:16px !important; line-height:16px !important; margin-top:0 !important; }
+      .step.active { padding-bottom:8px !important; }
+    }
+  
+    /* ===== CELULAR: altura real visible (barras del navegador) y permitir actualizar la página ===== */
+    @media (max-width:520px) {
+      html, html body, html body:has(.invitation-container.visible) { height:var(--vh,100dvh) !important; min-height:0 !important; overflow:visible !important; overscroll-behavior:auto !important; }
+      .envelope-stage, .envelope-stage.hidden { position:fixed !important; top:0 !important; left:0 !important; right:0 !important; bottom:auto !important; height:var(--vh,100dvh) !important; }
+      .invitation-container.visible { position:relative !important; inset:auto !important; top:auto !important; bottom:auto !important; height:var(--vh,100dvh) !important; max-height:var(--vh,100dvh) !important; width:100% !important; }
+      .main-3d-sheet > .step-nav { margin-bottom:calc(30px + env(safe-area-inset-bottom,0px)) !important; }
+      .step.active { overscroll-behavior:auto; }
+    }
   </style>
 </head>
 <body>

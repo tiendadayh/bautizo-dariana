@@ -1294,6 +1294,63 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .ask-quote { font-size:1.2rem; max-width:520px; margin-left:auto; margin-right:auto; }
       .ask-box .question-photo { max-height:clamp(120px, calc(100dvh - 640px), 300px) !important; }
     }
+
+    /* ================= DISEÑO 3D ================= */
+    .step.active { perspective:1100px; }
+    .step-fit { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transform-style:preserve-3d; }
+    .step-fit > * { transform-style:preserve-3d; }
+
+    /* profundidad: elementos que "flotan" delante de la tarjeta */
+    .cameo-wrapper { transform:translateZ(38px); filter:drop-shadow(0 16px 10px rgba(100,60,40,.32)); }
+    .section-header { transform:translateZ(22px); }
+    .ask-box .question-photo { transform:translateZ(36px); box-shadow:0 0 0 3px #fff6e0, 0 0 0 6px #c99a45, 0 0 0 8px #8d6218, 0 18px 22px rgba(80,45,20,.4) !important; }
+    .ask-box .ask-title, .ask-box .big-question-title { transform:translateZ(24px); }
+    .ask-box .ask-quote { transform:translateZ(14px); }
+    .ask-box .decision-buttons { transform:translateZ(28px); }
+    .family-card .fam-names, .family-card .fam-label { transform:translateZ(16px); }
+
+    /* tarjetas con grosor, brillo y sombra */
+    .ask-box, .family-card { position:relative; background:linear-gradient(160deg,#fffdfb 0%,#ffeff5 55%,#ffe2ec 100%);
+      border:2px solid #dcb665; border-radius:28px;
+      box-shadow:0 0 0 5px rgba(255,255,255,.7), 0 0 0 7px rgba(201,154,69,.5), 0 7px 0 7px #e3c47f, 0 9px 0 7px #c99a45, 0 28px 34px -6px rgba(112,64,82,.5); }
+    .family-card { padding:18px 14px !important; margin:10px 8px 14px; }
+    .ask-box::after, .family-card::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%); background-size:260% 100%; background-position:150% 0; animation:sheen3d 6.5s ease-in-out infinite; }
+    @keyframes sheen3d { 0%,55% { background-position:150% 0; } 100% { background-position:-60% 0; } }
+    .event-card { filter:drop-shadow(0 18px 16px rgba(112,64,82,.32)); }
+
+    /* títulos con relieve */
+    .baby-name { filter:drop-shadow(0 1px 0 #c79a45) drop-shadow(0 2px 0 #a97a25) drop-shadow(0 3px 0 #8a5f1b) drop-shadow(0 10px 8px rgba(70,40,10,.3)); }
+    .ask-title, .ask-box .big-question-title, .missions-title { text-shadow:0 1px 0 #fff3d6, 0 2px 0 #e2c27c, 0 3px 0 #c7a051, 0 8px 8px rgba(90,55,20,.28); }
+
+    /* botones con relieve (se hunden al tocar) */
+    .btn-accept-3d, .step-next { border:none !important; text-shadow:0 1px 1px rgba(90,50,10,.45);
+      box-shadow:0 5px 0 #8e5f1d, 0 14px 22px rgba(120,70,20,.4), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -3px 8px rgba(120,70,20,.3) !important;
+      transition:transform .12s, box-shadow .12s; }
+    .btn-accept-3d { margin-bottom:6px; }
+    .btn-accept-3d:active, .step-next:active { transform:translateY(4px) !important;
+      box-shadow:0 1px 0 #8e5f1d, 0 5px 8px rgba(120,70,20,.35), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -2px 6px rgba(120,70,20,.3) !important; }
+    .whatsapp-confirm-btn { box-shadow:0 5px 0 #0c7a3c, 0 14px 22px rgba(10,100,50,.35), inset 0 2px 0 rgba(255,255,255,.35) !important; transition:transform .12s, box-shadow .12s; }
+    .whatsapp-confirm-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0c7a3c, 0 5px 8px rgba(10,100,50,.3), inset 0 2px 0 rgba(255,255,255,.3) !important; }
+    .btn-playful { box-shadow:0 3px 0 #e6d2da, 0 8px 12px rgba(112,64,82,.15); }
+    .step-nav { box-shadow:0 4px 0 #ecd2a0, 0 14px 22px rgba(112,64,82,.25) !important; }
+    .ask-box .question-photo { max-height:clamp(100px, calc(100dvh - 600px), 250px) !important; }
+    @media (prefers-reduced-motion: reduce) { .ask-box::after, .family-card::after { animation:none; } }
+
+    /* ajustes finos 3D */
+    .step.active { padding-bottom:26px !important; }
+    @media (max-height:700px) { .step.active { padding-bottom:16px !important; } }
+    .ask-box, .family-card { box-shadow:0 0 0 5px rgba(255,255,255,.7), 0 0 0 7px rgba(201,154,69,.5), 0 7px 0 7px #e3c47f, 0 9px 0 7px #c99a45, 0 18px 20px -6px rgba(112,64,82,.45); }
+    .family-card { padding:18px 8px !important; }
+    .family-card .fam-names { font-size:clamp(1.05rem, 4.9vw, 1.4rem); }
+
+    /* ===== Compuerta del certificado ===== */
+    .unlock-btn { width:100%; margin-top:10px; padding:12px 14px; border-radius:999px; border:none; font:inherit; font-weight:700; font-size:.9rem; line-height:1.25;
+      color:#a08892; background:#eadde2; box-shadow:0 4px 0 #d6c3cb; cursor:not-allowed; }
+    .unlock-btn.ready { color:#fffdf9; background:linear-gradient(135deg,#e8c47e,#b47b34); cursor:pointer; text-shadow:0 1px 1px rgba(90,50,10,.45);
+      box-shadow:0 5px 0 #8e5f1d, 0 14px 22px rgba(120,70,20,.4), inset 0 2px 0 rgba(255,255,255,.6);
+      animation:popBtn .7s cubic-bezier(.34,1.56,.64,1); }
+    .unlock-btn.ready:active { transform:translateY(4px); box-shadow:0 1px 0 #8e5f1d, 0 5px 8px rgba(120,70,20,.35); }
   </style>
 </head>
 <body>
@@ -1458,7 +1515,6 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         <img id="questionPhoto" class="question-photo" alt="Dariana" style="display:none;" />
         <div class="eyebrow" style="margin-bottom: 6px;">Llegó el momento</div>
         <h3 class="big-question-title" id="displayBigQuestion">¿Quieren ser mis Padrinos de Bautizo?</h3>
-        <p class="ask-sub">Toca el botón dorado para responder 🤍</p>
         <div class="decision-buttons">
           <button type="button" class="btn-accept-3d" id="askYesBtn">¡Sí, aceptamos con todo el corazón! 🤍</button>
           <button type="button" class="btn-playful" id="playfulNoBtn">Déjennos pensarlo un segundo...</button>
@@ -1472,7 +1528,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
         <p class="how-to">Escribir un deseo es obligatorio; firmar es opcional.</p>
 
-        <textarea class="wish-input" id="godparentsWishInput" rows="2" placeholder="Escriban aquí un deseo o bendición para mi futuro (obligatorio)..."></textarea>
+        <textarea class="wish-input" id="godparentsWishInput" rows="2" placeholder="Escriban aquí un deseo o bendición para mi futuro"></textarea>
         <div class="wish-error-msg" id="wishErrorMsg">✍️ Escribe un deseo para poder continuar</div>
 
         <div class="signature-area" id="signatureAreaBox">
@@ -1515,7 +1571,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
           📲 Enviar certificado por WhatsApp
         </a>
 
-        <div class="share-hint">Se abrirá WhatsApp: elige el chat de los papás y envía 💌</div>
+        <div class="share-hint">Para ver la fecha y el horario, envíen el certificado y guárdenlo (los dos son obligatorios) 💌</div>
         <div class="cert-secondary-actions">
           <button type="button" class="cert-btn-outline" id="downloadCertBtn">
             📥 Guardar Certificado (PNG)
@@ -1524,6 +1580,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
             ✏️ Cambiar firma / texto
           </button>
         </div>
+        <button type="button" class="unlock-btn" id="unlockEventBtn" disabled>🔒 Envía y guarda el certificado para ver la fecha y el horario</button>
       </div>
 
       <!-- Versión para invitados (?r=invitados) -->
@@ -2096,6 +2153,31 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       setTimeout(() => { window.__goStep && window.__goStep(1); }, 1300);
     });
 
+    // ===== Compuerta: enviar + guardar el certificado desbloquea la fecha y el horario =====
+    let certSent = false, certSaved = false, gateToastShown = false;
+    function updateCertGate() {
+      const wa = document.getElementById('whatsappConfirmLink'), dl = document.getElementById('downloadCertBtn'), ub = document.getElementById('unlockEventBtn');
+      if (!wa || !dl || !ub) return;
+      wa.textContent = certSent ? '✅ Certificado enviado · enviar otra vez' : '📲 Enviar certificado por WhatsApp';
+      dl.textContent = certSaved ? '✅ Certificado guardado' : '📥 Guardar Certificado (PNG)';
+      const ok = certSent && certSaved;
+      ub.disabled = !ok; ub.classList.toggle('ready', ok);
+      ub.textContent = ok ? '📅 Ver fecha y horario' : '🔒 Envía y guarda el certificado para ver la fecha y el horario';
+      window.__fitStep && window.__fitStep();
+    }
+    function afterGateMark(quiet) {
+      updateCertGate();
+      if (certSent && certSaved && !gateToastShown && !quiet) { gateToastShown = true; showToast('¡Listo! Ya pueden ver la fecha y el horario 📅'); }
+    }
+    function markSent(quiet) { certSent = true; afterGateMark(quiet); }
+    function markSaved(quiet) { certSaved = true; afterGateMark(quiet); }
+    document.getElementById('unlockEventBtn').addEventListener('click', () => {
+      if (!(certSent && certSaved)) return;
+      try { localStorage.setItem('bautizoDone', '1'); } catch (e) {}
+      launchConfetti(); playCeremonialChime(523.25, 300);
+      window.__goEvent && window.__goEvent();
+    });
+
     function buildSigPreview() {
       if (!hasAnySig()) return null;
       const n = sigPads.length, W = n === 2 ? 520 : 320, H = 130, colW = W / n;
@@ -2129,6 +2211,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     }
     function finalizeAcceptance() {
       if (!wishOk()) return;
+      certSent = false; certSaved = false; gateToastShown = false; updateCertGate();
       const cfg = ROLE_CONFIG[state.role] || ROLE_CONFIG.padrinos;
       launchConfetti();
       setTimeout(launchConfetti, 1600);
@@ -2355,6 +2438,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     }
     document.getElementById('downloadCertBtn').addEventListener('click', async () => {
       downloadCertCanvas(await buildCertCanvas());
+      markSaved();
     });
     function showToast(t) {
       let el = document.getElementById('toastMsg');
@@ -2376,10 +2460,11 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
         const file = new File([blob], `Certificado_${state.babyName.replace(/\s+/g, '_')}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], text: msg, title: cfg.certHeader }); return; }
+          try { await navigator.share({ files: [file], text: msg, title: cfg.certHeader }); markSent(); return; }
           catch (err) { if (err && err.name === 'AbortError') return; }
         }
         downloadCertCanvas(c);
+        markSaved(true); markSent(true);
         showToast('Se guardó el certificado 📥 Adjúntalo en el chat de WhatsApp que se abrirá 📎');
         setTimeout(() => window.open(link.href, '_blank'), 900);
       } catch (err) {
@@ -2552,8 +2637,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         ['.section-header', '.cameo-wrapper'],
         ['.letter-box', '.family-card'],
         ['.missions-title', '.missions-sub', '.missions-grid'],
-        ['.event-card', '.te-esperamos'],
-        ['.big-question-box', '.certificate-modal']
+        ['.big-question-box', '.certificate-modal'],
+        ['.event-card', '.te-esperamos']
       ];
       const steps = groups.map(sels => {
         const d = document.createElement('div');
@@ -2576,6 +2661,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       const dots = nav.querySelectorAll('.step-dots i');
       const back = nav.querySelector('#stepBack');
       const next = nav.querySelector('#stepNext');
+      const LAST = steps.length - 1;
+      const SIGN = GUEST ? -1 : steps.length - 2; // paso de firma + certificado
       let cur = 0;
       const NEXT_DELAY_S = 10; // segundos antes de que aparezca "Siguiente"
       const seen = new Set();
@@ -2622,20 +2709,53 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         dots.forEach((d, i) => d.classList.toggle('on', i === n));
         requestAnimationFrame(fit); setTimeout(fit, 350); setTimeout(fit, 1200);
         back.classList.toggle('off', n <= (ASK ? 1 : 0));
-        next.classList.toggle('off', n === steps.length - 1 || (ASK && n === 0));
+        next.classList.toggle('off', n === LAST || (ASK && (n === 0 || n === SIGN)));
+        if (ASK && n === LAST) nav.style.display = 'none';
         nav.style.visibility = (ASK && n === 0) ? 'hidden' : 'visible';
         clearInterval(waitI);
         hint.classList.remove('show');
         next.classList.remove('wait');
-        if (!seen.has(n) && n < steps.length - 1 && !(ASK && n === 0)) startWait();
+        if (!seen.has(n) && n < LAST && !(ASK && (n === 0 || n === SIGN))) startWait();
         seen.add(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (n === steps.length - 1) setTimeout(resizeSignatureCanvas, 750);
+        if (n === (GUEST ? LAST : SIGN)) setTimeout(resizeSignatureCanvas, 750);
       }
-      next.addEventListener('click', () => { if (ASK && cur === 0) return; if (cur < steps.length - 1) show(cur + 1, false); });
+      next.addEventListener('click', () => { if (ASK && (cur === 0 || cur === SIGN)) return; if (cur < LAST) show(cur + 1, false); });
       back.addEventListener('click', () => { if (cur > (ASK ? 1 : 0)) show(cur - 1, true); });
       window.__goStep = (n) => show(n, false);
+      window.__goEvent = () => { show(LAST, false); nav.style.display = 'none'; };
+      // Efecto 3D: sigue el mouse (compu) o se balancea suave (celular). Se apaga en el paso de firma.
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const fine = window.matchMedia('(pointer: fine)').matches;
+        let tx = 0, ty = 0, cx = 0, cy = 0;
+        if (fine) document.addEventListener('pointermove', (e) => {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
+          tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+        function loop(t) {
+          const w = steps[cur] && steps[cur].firstElementChild;
+          if (w) {
+            let gx = tx, gy = ty;
+            if (!fine) { gx = Math.sin(t / 1700) * 0.6; gy = Math.cos(t / 2300) * 0.5; }
+            if (cur === (GUEST ? LAST : SIGN)) { gx = 0; gy = 0; }
+            cx += (gx - cx) * 0.07; cy += (gy - cy) * 0.07;
+            w.style.setProperty('--ry', (cx * 7).toFixed(2) + 'deg');
+            w.style.setProperty('--rx', (-cy * 5).toFixed(2) + 'deg');
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      })();
       show(0, false);
+      // Si ya completaron el certificado antes, les queda a la vista la fecha y el horario
+      try {
+        if (new URLSearchParams(window.location.search).get('reset') === '1') {
+          localStorage.removeItem('bautizoDone');
+          try { const u = new URL(window.location.href); u.searchParams.delete('reset'); window.history.replaceState(null, '', u.toString()); } catch (e2) {}
+        }
+        if (ASK && localStorage.getItem('bautizoDone') === '1') { document.body.classList.add('returning'); window.__goEvent(); }
+      } catch (e) {}
     })();
 
 

@@ -1644,6 +1644,16 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .event-card .time-num { font-size:2.3rem !important; color:#6a2c47 !important; font-weight:800 !important; text-shadow:none !important; line-height:1.05; }
       .event-card .time-unit { font-size:.78rem !important; color:#5c3b4a !important; font-weight:800 !important; text-shadow:none !important; }
     }
+  
+  
+    /* ===== CELULAR: aviso "Lee con calma… Siguiente en X s" bien visible ===== */
+    @media (max-width:520px) {
+      .wait-hint { display:block !important; flex:none !important; position:relative !important; z-index:31 !important; height:auto !important; line-height:1.2 !important;
+        margin:0 auto 8px !important; padding:6px 14px !important; width:fit-content; max-width:88%; border-radius:999px;
+        background:rgba(255,250,252,.94); border:1.5px solid #c99a45; color:#5c3b4a !important; font-size:.85rem !important; font-weight:700 !important;
+        text-shadow:none !important; box-shadow:0 3px 8px rgba(112,64,82,.2); }
+      .main-3d-sheet > .step-nav { margin-top:0 !important; }
+    }
   </style>
 </head>
 <body>
@@ -3180,5 +3190,39 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       }
     })();
   </script>
+<script>
+/* Jalar hacia abajo para actualizar (propio) */
+(function(){
+  var y0=null,dy=0,ind=document.createElement('div');
+  ind.style.cssText='position:fixed;top:-60px;left:50%;transform:translateX(-50%);z-index:9999;width:44px;height:44px;border-radius:50%;background:#fffafd;border:2px solid #c99a45;color:#8b5e2b;font:700 22px/40px sans-serif;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.25);pointer-events:none;transition:none';
+  ind.textContent='\u21BB';
+  function add(){document.body&&document.body.appendChild(ind)}
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+  function atTop(el){
+    while(el&&el!==document.body&&el!==document.documentElement){
+      if(el.scrollHeight>el.clientHeight+1){var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollTop>0)return false;}
+      el=el.parentElement;
+    }
+    return (window.scrollY||0)<=0;
+  }
+  addEventListener('touchstart',function(e){
+    y0=null;dy=0;
+    var t=e.target;
+    if(!t||(t.closest&&t.closest('canvas,textarea,input,.customizer-drawer,.certificate-modal'))||e.touches.length!==1)return;
+    if(atTop(t))y0=e.touches[0].clientY;
+  },{passive:true});
+  addEventListener('touchmove',function(e){
+    if(y0===null)return;
+    dy=e.touches[0].clientY-y0;
+    if(dy>8){var d=Math.min(dy*.6,90);ind.style.top=(d-50)+'px';ind.style.transform='translateX(-50%) rotate('+(d*4)+'deg)';ind.style.opacity=Math.min(1,d/60);}
+    else{ind.style.top='-60px';}
+  },{passive:true});
+  addEventListener('touchend',function(){
+    if(y0!==null&&dy>130){ind.style.top='20px';location.reload();}
+    else ind.style.top='-60px';
+    y0=null;dy=0;
+  },{passive:true});
+})();
+</script>
 </body>
 </html>

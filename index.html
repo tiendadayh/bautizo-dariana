@@ -1635,6 +1635,15 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .envelope-stage { position:relative !important; top:auto !important; left:auto !important; right:auto !important; width:100% !important; height:var(--vh,100dvh) !important; }
       .envelope-stage.hidden { position:absolute !important; top:0 !important; left:0 !important; height:var(--vh,100dvh) !important; }
     }
+  
+    /* ===== CELULAR: cuenta regresiva grande y bien visible ===== */
+    @media (max-width:520px) {
+      .event-card .countdown-row { opacity:1 !important; display:flex !important; justify-content:center; gap:8px !important; margin:10px 0 14px !important; }
+      .event-card .time-box { background:#fffafd !important; border:1.5px solid #c99a45 !important; border-radius:14px !important; min-width:74px; padding:10px 6px !important;
+        box-shadow:0 4px 10px rgba(112,64,82,.25) !important; opacity:1 !important; }
+      .event-card .time-num { font-size:2.3rem !important; color:#6a2c47 !important; font-weight:800 !important; text-shadow:none !important; line-height:1.05; }
+      .event-card .time-unit { font-size:.78rem !important; color:#5c3b4a !important; font-weight:800 !important; text-shadow:none !important; }
+    }
   </style>
 </head>
 <body>

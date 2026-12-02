@@ -1468,6 +1468,19 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .replay-btn { width:100%; max-width:320px; padding:14px 18px; }
     }
 
+    /* ---------- Papás y padrinos: sin tarjeta blanca, solo el diseño sobre el fondo ---------- */
+    .family-card { background:none !important; border:none !important; box-shadow:none !important; padding:6px 4px !important; margin:0 auto !important; }
+    .family-card::after { display:none !important; }
+    .family-card .fam-label { color:#9b6a2a; font-size:.95rem; letter-spacing:.26em; text-shadow:0 0 10px rgba(255,255,255,.95), 0 0 20px rgba(255,255,255,.7); }
+    .family-card .fam-names { color:#7d3f58; line-height:1.15; text-shadow:0 0 10px rgba(255,255,255,.95), 0 0 22px rgba(255,255,255,.7); margin:8px 0 6px; }
+    .fam-names .nm { display:block; overflow-wrap:anywhere; }
+    .fam-names .fam-y { display:block; font-family:'Great Vibes',cursive; font-weight:400; font-size:1.6em; line-height:1; color:#b58024; margin:2px 0; text-shadow:0 0 8px rgba(255,255,255,.9); }
+    .family-card .fam-sep { margin:12px 0; font-size:1.1rem; }
+    @media (max-width:899px) {
+      .family-card { width:100%; max-width:360px; }
+      .family-card .fam-names { font-size:clamp(1.35rem, 6.6vw, 1.85rem) !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1899,10 +1912,18 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
     function splitName(n) { const p = (n || '').trim().split(/\s+/); return p.length > 1 ? p[0] + '\n' + p.slice(1).join(' ') : (n || ''); }
     function twoLines(t) { return (t || '').replace(/\s*&\s*/g, '\n'); }
+    // Un nombre, abajo una "y" y abajo el otro nombre
+    function setNames(el, text) {
+      el.textContent = '';
+      (text || '').split('&').map(n => n.trim()).filter(Boolean).forEach((n, i) => {
+        if (i > 0) { const y = document.createElement('span'); y.className = 'fam-y'; y.textContent = 'y'; el.appendChild(y); }
+        const t = document.createElement('span'); t.className = 'nm'; t.textContent = n; el.appendChild(t);
+      });
+    }
     function syncFamily() {
       const r = state.role;
-      document.getElementById('famParents').textContent = twoLines(state.parents);
-      document.getElementById('famGodparents').textContent = twoLines(state.godparents);
+      setNames(document.getElementById('famParents'), state.parents);
+      setNames(document.getElementById('famGodparents'), state.godparents);
       document.getElementById('famGpLabel').textContent = r === 'madrina' ? 'Mi madrina' : r === 'padrino' ? 'Mi padrino' : 'Mis padrinos';
     }
     function loadFromURL() {
@@ -2869,7 +2890,16 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         again.type = 'button'; again.id = 'replayBtn'; again.className = 'replay-btn';
         again.textContent = '↺ Volver a ver la invitación';
         steps[LAST].firstElementChild.appendChild(again);
-        again.addEventListener('click', () => { replay = true; show(1, false); });
+        again.addEventListener('click', () => {
+          // Vuelve al principio: el sobre cerrado; se abre otra vez con el sello
+          replay = true;
+          document.getElementById('invitationContainer').classList.remove('visible');
+          document.getElementById('envelopeCard').classList.remove('opening');
+          document.getElementById('envelopeStage').classList.remove('hidden');
+          const yes = document.getElementById('askYesBtn'); if (yes) delete yes.dataset.done;
+          show(0, false);
+          window.scrollTo(0, 0);
+        });
       }
       window.__goStep = (n) => show(n, false);
       window.__goEvent = () => { show(LAST, false); nav.style.display = 'none'; };

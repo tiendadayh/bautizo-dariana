@@ -1628,6 +1628,13 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .main-3d-sheet > .step-nav { margin-bottom:calc(30px + env(safe-area-inset-bottom,0px)) !important; }
       .step.active { overscroll-behavior:auto; }
     }
+  
+    /* ===== CELULAR: portada sin posición fija (para poder jalar y actualizar) ===== */
+    @media (max-width:520px) {
+      body { display:block !important; }
+      .envelope-stage { position:relative !important; top:auto !important; left:auto !important; right:auto !important; width:100% !important; height:var(--vh,100dvh) !important; }
+      .envelope-stage.hidden { position:absolute !important; top:0 !important; left:0 !important; height:var(--vh,100dvh) !important; }
+    }
   </style>
 </head>
 <body>

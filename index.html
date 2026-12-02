@@ -1605,6 +1605,16 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     }
   
     @media (max-width:520px) { .envelope-card, .envelope-stage { transform:none !important; } }
+  
+    /* ===== CELULAR: botón "Siguiente" siempre visible abajo ===== */
+    @media (max-width:520px) {
+      html, body { height:100% !important; }
+      .invitation-container.visible { inset:0 !important; height:auto !important; bottom:0 !important; }
+      .main-3d-sheet { height:auto !important; min-height:0 !important; }
+      .main-3d-sheet > .step-nav { margin:4px 22px calc(26px + env(safe-area-inset-bottom,0px)) !important; position:relative !important; z-index:30 !important; flex:none !important; }
+      .wait-hint { height:16px !important; line-height:16px !important; margin-top:0 !important; }
+      .step.active { padding-bottom:8px !important; }
+    }
   </style>
 </head>
 <body>

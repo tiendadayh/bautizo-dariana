@@ -1558,6 +1558,30 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .step.active { padding:64px 26px 14px !important; }
       .main-3d-sheet > .step-nav { margin:6px 22px 22px !important; }
     }
+  
+    /* ===== CELULAR: LETRAS MÁS FUERTES Y LEGIBLES ===== */
+    @media (max-width:520px) {
+      .envelope-title, .godparents-label, .envelope-top-text .eyebrow, .tap-hint,
+      .step .eyebrow, .ask-title, .ask-quote, .big-question-title, .letter-subtitle, .letter-text,
+      .missions-title, .fam-label, .fam-names, .fam-names .nm, .event-info-line, .event-info-line strong,
+      .time-unit, .thanks-sub, .how-to, .share-hint, .bautizo-sub, .mi-bautizo, .wait-hint {
+        text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 14px rgba(255,255,255,.95),0 0 26px rgba(255,255,255,.9),0 0 40px rgba(255,255,255,.8) !important; }
+      .envelope-title, .ask-title, .big-question-title, .letter-subtitle, .missions-title { color:#7a4a12 !important; font-weight:700 !important; }
+      .envelope-top-text .eyebrow, .step .eyebrow, .mi-bautizo, .fam-label { color:#6e4410 !important; font-weight:800 !important; }
+      .godparents-label { color:#3f2330 !important; }
+      .ask-quote, .letter-text, .thanks-sub, .how-to, .share-hint, .wait-hint { color:#4a2a38 !important; font-weight:600 !important; }
+      .fam-names, .fam-names .nm, .event-info-line strong, .time-num { color:#6a2c47 !important; font-weight:800 !important; }
+      .event-info-line, .time-unit { color:#4a2a38 !important; font-weight:700 !important; }
+      .fam-names .fam-y, .bautizo-sub { color:#8f5f12 !important; }
+      .baby-name, .te-esperamos, .thanks-script { background-image:linear-gradient(180deg,#b9801f 0%,#8a5a12 55%,#a8731c 100%) !important;
+        filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px rgba(255,255,255,.9)) !important; }
+      .btn-playful { background:rgba(255,255,255,.92) !important; color:#5c3b4a !important; font-weight:700 !important; border:1.5px solid #c99a45 !important; text-shadow:none !important; }
+      .flip-card-inner { background:rgba(255,250,252,.78) !important; }
+      .flip-back, .mission-label { color:#4a2a38 !important; font-weight:700 !important; text-shadow:none !important; }
+      .time-box { background:rgba(255,255,255,.92) !important; }
+    }
+  
+    @media (max-width:520px) { .envelope-card, .envelope-stage { transform:none !important; } }
   </style>
 </head>
 <body>

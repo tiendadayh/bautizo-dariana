@@ -1283,6 +1283,17 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     .ask-box .question-photo[style*="block"] { display:block !important; }
     .ask-sub { font-size:.9rem; color:#7a4a5c; margin:0 0 12px; }
     @media (min-width:900px) { .ask-box { max-width:620px; margin-left:auto; margin-right:auto; width:100%; padding:22px 24px 20px; } .ask-box .question-photo { max-height:clamp(130px, calc(100dvh - 520px), 300px) !important; } }
+
+    /* ===== Frase arriba de la foto (primera pantalla) ===== */
+    .ask-title { font-family:'Great Vibes','Cormorant Garamond',cursive; font-weight:400; font-size:clamp(1.65rem, 7vw, 2.15rem); line-height:1.1; color:#a97836; margin:0 0 6px; text-shadow:0 1px 0 rgba(255,255,255,.8); }
+    .ask-quote { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-weight:500; font-size:1rem; line-height:1.35; color:#7a4a5c; margin:0 0 10px; }
+    .ask-box .question-photo { max-height:clamp(90px, calc(100dvh - 640px), 240px) !important; }
+    body:not(.guest-mode) .letter-box { display:none !important; }
+    @media (min-width:900px) {
+      .ask-title { font-size:2.6rem; }
+      .ask-quote { font-size:1.2rem; max-width:520px; margin-left:auto; margin-right:auto; }
+      .ask-box .question-photo { max-height:clamp(120px, calc(100dvh - 640px), 300px) !important; }
+    }
   </style>
 </head>
 <body>
@@ -1442,6 +1453,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
       <!-- Pantalla 1: la pregunta -->
       <div class="ask-box" id="askBox">
+        <div class="ask-title" id="askLetterTitle">Elegidos con el corazón para una misión muy importante</div>
+        <p class="ask-quote" id="askLetter">“Un ángel me dijo que tienen un corazón lleno de amor, fe y grandes virtudes, que sabrán guiarme, apoyarme y cuidarme.”</p>
         <img id="questionPhoto" class="question-photo" alt="Dariana" style="display:none;" />
         <div class="eyebrow" style="margin-bottom: 6px;">Llegó el momento</div>
         <h3 class="big-question-title" id="displayBigQuestion">¿Quieren ser mis Padrinos de Bautizo?</h3>
@@ -1769,6 +1782,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       document.getElementById('mapsLinkBtn').href = state.mapsUrl || 'https://maps.google.com';
       document.getElementById('displayLetterTitle').textContent = state.letterTitle;
       document.getElementById('displayLetter').textContent = state.letter;
+      document.getElementById('askLetterTitle').textContent = state.letterTitle;
+      document.getElementById('askLetter').textContent = state.letter;
 
       document.getElementById('missionsHeading').textContent = cfg.missionsHeading;
       document.getElementById('missionsSub').textContent = cfg.missionsSub;

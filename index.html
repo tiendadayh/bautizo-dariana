@@ -1351,6 +1351,123 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       box-shadow:0 5px 0 #8e5f1d, 0 14px 22px rgba(120,70,20,.4), inset 0 2px 0 rgba(255,255,255,.6);
       animation:popBtn .7s cubic-bezier(.34,1.56,.64,1); }
     .unlock-btn.ready:active { transform:translateY(4px); box-shadow:0 1px 0 #8e5f1d, 0 5px 8px rgba(120,70,20,.35); }
+    /* =====================================================================
+       AJUSTES v2: letras más finas · animación suave de arriba hacia abajo
+       · compu y celular por separado · botón "Volver a ver"
+       ===================================================================== */
+
+    /* ---------- 1) Letras doradas: más limpias y menos "llenas" ---------- */
+    .baby-name, .te-esperamos, .thanks-script {
+      background-image:linear-gradient(180deg,#e6bd5e 0%,#b58024 52%,#d0a042 100%) !important;
+    }
+    .baby-name {
+      font-family:'Great Vibes','Cormorant Garamond',cursive !important;
+      font-weight:400 !important;
+      letter-spacing:.02em !important;
+      line-height:1.24 !important;
+      padding:6px 14px !important;
+      white-space:pre-line;
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.65)) drop-shadow(0 2px 3px rgba(110,70,20,.3)) !important;
+    }
+    .te-esperamos {
+      letter-spacing:.02em;
+      filter:drop-shadow(0 1px 0 rgba(255,255,255,.65)) drop-shadow(0 2px 3px rgba(110,70,20,.3)) !important;
+    }
+    .ask-title, .ask-box .big-question-title, .big-question-title, .missions-title, .letter-subtitle {
+      letter-spacing:.015em;
+      text-shadow:0 1px 0 rgba(255,255,255,.85), 0 3px 6px rgba(120,80,20,.16) !important;
+    }
+    .mi-bautizo { letter-spacing:.34em !important; font-weight:600 !important; }
+    .bautizo-sub { line-height:1.2; }
+
+    /* ---------- 2) Aparición lenta de arriba hacia abajo ---------- */
+    .step { --rv-step:.55s; }
+    .step.fast { --rv-step:.16s; }
+    .step .rv { opacity:0; }
+    .step.active.go .rv {
+      animation:rvDown 1.4s cubic-bezier(.22,1,.36,1) both;
+      animation-delay:calc(var(--i,0) * var(--rv-step) + .2s);
+    }
+    .step.fast.active.go .rv { animation-duration:.7s; }
+    .step.active.go .cameo-wrapper.rv {
+      animation:rvPhoto 1.7s cubic-bezier(.22,1,.36,1) both, floatCard 4.5s ease-in-out infinite;
+      animation-delay:calc(var(--i,0) * var(--rv-step) + .2s), 0s;
+    }
+    .step.active.go .flip-card.rv, .step.active.go .flip-card.rv:nth-child(n) {
+      animation:rvDown 1.4s cubic-bezier(.22,1,.36,1) both;
+      animation-delay:calc(var(--i,0) * var(--rv-step) + .2s);
+    }
+    @keyframes rvDown { from { opacity:0; translate:0 -18px; } to { opacity:1; translate:0 0; } }
+    @keyframes rvPhoto { from { opacity:0; scale:.88; } to { opacity:1; scale:1; } }
+    /* la hoja ya no gira: solo aparece, para que lo importante sea el contenido */
+    @keyframes stepNext { from { opacity:0; } to { opacity:1; } }
+    @keyframes stepPrev { from { opacity:0; } to { opacity:1; } }
+    @media (prefers-reduced-motion:reduce) {
+      .step .rv, .step.active.go .rv, .step.active.go .cameo-wrapper.rv, .step.active.go .flip-card.rv { opacity:1 !important; animation:none !important; }
+    }
+
+    /* ---------- 3) Botón "Volver a ver" (último paso) ---------- */
+    .replay-btn { display:block; margin:16px auto 0; padding:12px 24px; border-radius:999px; border:1.5px solid #c99a45; background:#fffafd; color:#8b5e2b;
+      font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.98rem; cursor:pointer;
+      box-shadow:0 4px 0 #ecd2a0, 0 12px 18px rgba(112,64,82,.18); transition:transform .12s, box-shadow .12s; }
+    .replay-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #ecd2a0, 0 4px 8px rgba(112,64,82,.18); }
+    .replay-btn:focus-visible { outline:3px solid #c99a45; outline-offset:3px; }
+
+    /* ---------- 4) Versión COMPUTADORA (pantallas anchas) ---------- */
+    @media (min-width:900px) {
+      .invitation-container.visible { max-width:1120px !important; }
+      .main-3d-sheet > .step-nav { max-width:440px !important; }
+      .eyebrow { font-size:.95rem !important; }
+
+      /* Paso del nombre + foto: foto a la izquierda, nombre a la derecha */
+      .step-fit:has(> .cameo-wrapper) { display:grid !important; grid-template-columns:auto minmax(0,1fr); align-items:center;
+        column-gap:clamp(40px,6vw,100px); max-width:1020px; margin:0 auto; }
+      .step-fit:has(> .cameo-wrapper) > .cameo-wrapper { grid-column:1; grid-row:1; margin:54px 0 0 !important; max-width:none !important; }
+      .step-fit:has(> .cameo-wrapper) > .section-header { grid-column:2; grid-row:1; text-align:center; }
+      .step-fit:has(> .cameo-wrapper) .cameo-inner img { max-height:clamp(240px, calc(100dvh - 340px), 540px) !important; }
+      .baby-name { font-size:clamp(3.6rem, 6.4vw, 5.8rem) !important; }
+      .mi-bautizo { font-size:1.3rem !important; }
+      .bautizo-sub { font-size:2.2rem !important; margin-top:6px; }
+
+      /* Paso de la pregunta: foto a la izquierda, texto y botones a la derecha */
+      .ask-box:has(.question-photo[style*="block"]) { display:grid !important; grid-template-columns:minmax(220px,.85fr) 1.15fr; column-gap:36px;
+        align-items:center; max-width:940px !important; padding:30px 38px !important; }
+      .ask-box:has(.question-photo[style*="block"]) > * { grid-column:2; }
+      .ask-box:has(.question-photo[style*="block"]) > .question-photo { grid-column:1; grid-row:1 / span 6; justify-self:center; margin:0 !important;
+        max-width:100% !important; max-height:clamp(240px, calc(100dvh - 330px), 470px) !important; }
+      .ask-title { font-size:2.5rem !important; }
+      .ask-quote { font-size:1.25rem !important; max-width:none !important; }
+      .ask-box .big-question-title { font-size:2.6rem !important; }
+
+      /* Familia */
+      .family-card { max-width:720px; margin-left:auto !important; margin-right:auto !important; padding:30px 20px !important; }
+      .family-card .fam-names { font-size:clamp(1.9rem, 2.6vw, 2.4rem) !important; }
+      .family-card .fam-label { font-size:1.05rem; }
+
+      /* Misiones: 3 tarjetas en fila */
+      .missions-title { font-size:3.2rem !important; }
+      .missions-grid { grid-template-columns:repeat(3,1fr) !important; gap:24px !important; max-width:980px !important; margin-left:auto; margin-right:auto; }
+      .flip-card { max-width:none !important; margin:0 !important; }
+      .flip-card-inner { grid-template-columns:1fr !important; grid-template-rows:auto 1fr; }
+      .flip-front { border-right:none !important; border-bottom:1px dashed rgba(201,154,69,.65) !important; padding:24px 12px 18px !important; }
+      .mission-icon { font-size:3rem !important; margin-bottom:8px; }
+      .mission-label { font-size:1.2rem !important; }
+      .flip-back { font-size:1.12rem !important; text-align:center !important; padding:18px 22px 26px !important; align-items:flex-start !important; }
+
+      /* Fecha */
+      .event-card { max-width:680px !important; }
+      .event-info-line { font-size:1.2rem !important; }
+      .te-esperamos { font-size:4rem; }
+    }
+
+    /* ---------- 5) Versión CELULAR (pantallas angostas) ---------- */
+    @media (max-width:520px) {
+      .baby-name { font-size:clamp(2.6rem, 13vw, 3.4rem) !important; line-height:1.2 !important; }
+      .bautizo-sub { font-size:1.5rem !important; }
+      .mi-bautizo { font-size:.95rem !important; letter-spacing:.3em !important; }
+      .replay-btn { width:100%; max-width:320px; padding:14px 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2053,6 +2170,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         document.getElementById('envelopeStage').classList.add('hidden');
         const inv = document.getElementById('invitationContainer');
         inv.classList.add('visible');
+        window.__replayReveal && window.__replayReveal();
         resizeSignatureCanvas();
         [60, 400, 1000].forEach(t => setTimeout(() => window.__fitStep && window.__fitStep(), t));
       }, 750);
@@ -2664,6 +2782,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       const LAST = steps.length - 1;
       const SIGN = GUEST ? -1 : steps.length - 2; // paso de firma + certificado
       let cur = 0;
+      let replay = false; // true cuando ya firmaron y vuelven a ver la invitación
       const NEXT_DELAY_S = 10; // segundos antes de que aparezca "Siguiente"
       const seen = new Set();
       let waitI = null;
@@ -2703,25 +2822,55 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       function show(n, goingBack) {
         cur = n;
         steps.forEach((d, i) => {
-          d.classList.remove('active', 'back');
-          if (i === n) { void d.offsetWidth; d.classList.add('active'); if (goingBack) d.classList.add('back'); }
+          d.classList.remove('active', 'back', 'go', 'fast');
+          if (i === n) { void d.offsetWidth; d.classList.add('active'); if (goingBack) d.classList.add('back', 'fast'); prepReveal(d); }
         });
         dots.forEach((d, i) => d.classList.toggle('on', i === n));
         requestAnimationFrame(fit); setTimeout(fit, 350); setTimeout(fit, 1200);
         back.classList.toggle('off', n <= (ASK ? 1 : 0));
         next.classList.toggle('off', n === LAST || (ASK && (n === 0 || n === SIGN)));
-        if (ASK && n === LAST) nav.style.display = 'none';
+        nav.style.display = (ASK && n === LAST) ? 'none' : '';
         nav.style.visibility = (ASK && n === 0) ? 'hidden' : 'visible';
         clearInterval(waitI);
         hint.classList.remove('show');
         next.classList.remove('wait');
-        if (!seen.has(n) && n < LAST && !(ASK && (n === 0 || n === SIGN))) startWait();
+        if (!seen.has(n) && n < LAST && !replay && !(ASK && (n === 0 || n === SIGN))) startWait();
         seen.add(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (n === (GUEST ? LAST : SIGN)) setTimeout(resizeSignatureCanvas, 750);
       }
-      next.addEventListener('click', () => { if (ASK && (cur === 0 || cur === SIGN)) return; if (cur < LAST) show(cur + 1, false); });
+      next.addEventListener('click', () => {
+        if (replay && ASK && cur === SIGN - 1) { show(LAST, false); return; } // al repasar, se salta la firma
+        if (ASK && (cur === 0 || cur === SIGN)) return;
+        if (cur < LAST) show(cur + 1, false);
+      });
       back.addEventListener('click', () => { if (cur > (ASK ? 1 : 0)) show(cur - 1, true); });
+      // Aparición lenta de arriba hacia abajo: textos y fotos entran uno por uno
+      const RV_SEL = '.ask-title, .ask-quote, .ask-box > .question-photo, .ask-box > .eyebrow, .ask-box .big-question-title, .ask-box .decision-buttons,' +
+        '.section-header > *, .cameo-wrapper, .letter-subtitle, .letter-text, .parents-sign,' +
+        '.family-card > *, .missions-title, .missions-sub, .flip-card,' +
+        '.big-question-box, .certificate-modal,' +
+        '.event-card > .eyebrow, .countdown-row, .event-info-line, .action-links, .te-esperamos,' +
+        '.rsvp-box > *, .replay-btn';
+      function prepReveal(d) {
+        let i = 0;
+        d.querySelectorAll(RV_SEL).forEach(el => {
+          el.classList.add('rv');
+          if (el.offsetParent === null) { el.style.removeProperty('--i'); return; } // oculto: no ocupa turno
+          el.style.setProperty('--i', i++);
+        });
+        void d.offsetWidth;
+        d.classList.add('go');
+      }
+      window.__replayReveal = () => { const d = steps[cur]; if (!d) return; d.classList.remove('go'); void d.offsetWidth; prepReveal(d); };
+      // Botón final: volver a ver toda la invitación (ya firmada solo se ve la fecha)
+      if (ASK) {
+        const again = document.createElement('button');
+        again.type = 'button'; again.id = 'replayBtn'; again.className = 'replay-btn';
+        again.textContent = '↺ Volver a ver la invitación';
+        steps[LAST].firstElementChild.appendChild(again);
+        again.addEventListener('click', () => { replay = true; show(1, false); });
+      }
       window.__goStep = (n) => show(n, false);
       window.__goEvent = () => { show(LAST, false); nav.style.display = 'none'; };
       // Efecto 3D: sigue el mouse (compu) o se balancea suave (celular). Se apaga en el paso de firma.

@@ -572,7 +572,7 @@
       cursor: pointer;
       text-decoration: underline;
     }
-    #signatureCanvas {
+    .sig-canvas {
       width: 100%;
       height: 105px;
       background: #FFFFFF;
@@ -1129,6 +1129,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     body:has(.invitation-container.visible) { height:100dvh; min-height:0; overflow:hidden; }
     .invitation-container.visible { display:flex !important; flex-direction:column; height:100%; max-height:100%; margin:0 auto !important; padding:96px 6px 8px !important; }
     .main-3d-sheet { display:flex !important; flex-direction:column; flex:1 1 auto; min-height:0; padding:0 !important; }
+    .step-fit { width:100%; }
     .step.active { flex:1 1 auto; min-height:0 !important; overflow-y:auto; overflow-x:hidden; justify-content:safe center !important; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
     .step.active::-webkit-scrollbar { display:none; }
     .main-3d-sheet > .step-nav { position:static !important; flex:none; margin-top:6px; }
@@ -1151,6 +1152,128 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .fam-sep { margin:2px 0; }
       .invitation-container.visible { padding-top:84px !important; }
     }
+
+    /* ===== AJUSTE FINAL: marcos sin cortes, compacto y computadora ===== */
+    .step.active { padding:8px 20px 16px !important; }
+    .main-3d-sheet { transform:none !important; }
+    #questionBox { padding:14px 14px 12px !important; }
+    .big-question-title { font-size:clamp(1.7rem, 7.2vw, 2.2rem) !important; line-height:1.1 !important; margin:2px 0 6px !important; }
+    .how-to { font-size:.8rem !important; margin:0 0 8px !important; line-height:1.3 !important; }
+    .wish-input { min-height:0 !important; padding:8px 10px !important; font-size:.9rem !important; }
+    .sig-canvas { height:70px !important; }
+    .sig-header { font-size:.8rem !important; margin:6px 0 4px !important; }
+    .decision-buttons { gap:6px !important; margin-top:8px !important; }
+    .btn-accept-3d { padding:12px 14px !important; font-size:.95rem !important; }
+    .btn-playful { padding:9px 14px !important; font-size:.85rem !important; }
+    .question-photo { max-height:clamp(70px, calc(100dvh - 660px), 120px); }
+    @media (max-height:700px) { .question-photo { display:none !important; } .invitation-container.visible { padding-top:70px !important; } }
+
+    @media (min-width:900px) {
+      .invitation-container.visible { max-width:900px !important; padding-top:110px !important; }
+      .step.active { padding:8px 60px 18px !important; }
+      .main-3d-sheet > .step-nav { max-width:640px; width:100%; align-self:center; }
+      .baby-name { font-size:clamp(3rem, 6.2vw, 4.4rem) !important; }
+      .mi-bautizo { font-size:1.2rem !important; }
+      .bautizo-sub { font-size:1.9rem !important; }
+      .cameo-wrapper { margin-top:56px !important; }
+      .cameo-inner img { max-height:clamp(200px, calc(100dvh - 500px), 480px) !important; }
+      .letter-box { padding:70px 56px 34px !important; max-width:640px; margin-left:auto !important; margin-right:auto !important; }
+      .letter-subtitle { font-size:2.4rem !important; }
+      .letter-text { font-size:1.2rem !important; line-height:1.55 !important; }
+      .fam-label { font-size:1rem; }
+      .fam-names { font-size:1.9rem !important; }
+      .missions-title { font-size:3rem !important; }
+      .missions-grid, .flip-card { max-width:640px; margin-left:auto; margin-right:auto; }
+      .event-card { max-width:620px; margin-left:auto !important; margin-right:auto !important; }
+      .event-info-line { font-size:1.1rem; }
+      .te-esperamos { font-size:3.6rem; }
+      #questionBox, .certificate-modal { max-width:620px; margin-left:auto; margin-right:auto; width:100%; }
+      .big-question-title { font-size:2.6rem !important; }
+      .how-to { font-size:.95rem !important; }
+      .sig-canvas { height:96px !important; }
+    }
+    @media (min-width:900px) and (max-height:760px) {
+      .invitation-container.visible { padding-top:84px !important; }
+      .cameo-inner img { max-height:clamp(150px, calc(100dvh - 430px), 480px) !important; }
+      .letter-box { padding:50px 40px 22px !important; }
+      .letter-text { font-size:1.05rem !important; }
+      .fam-names { font-size:1.5rem !important; }
+      .baby-name { font-size:3.2rem !important; }
+      .question-photo { display:none !important; }
+    }
+
+    @media (max-height:700px) {
+      .how-to { display:none !important; }
+      .sig-canvas { height:56px !important; }
+      #questionBox { padding:10px 12px 8px !important; }
+      .big-question-title { font-size:1.5rem !important; }
+      .step.active { padding-bottom:8px !important; }
+      .btn-accept-3d { padding:10px 12px !important; }
+      .btn-playful { padding:7px 12px !important; }
+      .wait-hint { height:18px; line-height:18px; margin-top:2px !important; }
+    }
+
+    .question-photo { max-height:clamp(60px, calc(100dvh - 720px), 100px) !important; }
+    @media (min-width:900px) and (max-height:760px) {
+      .how-to { display:none !important; }
+      .sig-canvas { height:56px !important; }
+      .big-question-title { font-size:2rem !important; }
+      #questionBox { padding:10px 14px 8px !important; }
+    }
+
+    @media (min-width:900px) and (max-height:760px) {
+      .invitation-container.visible { padding-top:72px !important; }
+      .mi-bautizo { font-size:1rem !important; margin-top:0 !important; }
+      .baby-name { font-size:2.6rem !important; }
+      .bautizo-sub { font-size:1.35rem !important; }
+      .cameo-wrapper { margin:40px auto 10px !important; }
+      .cameo-inner img { max-height:clamp(110px, calc(100dvh - 455px), 480px) !important; }
+    }
+
+    /* ===== GRACIAS, INVITADOS, COMPARTIR, CARRUSEL ===== */
+    .thanks-script { font-family:'Great Vibes','Cormorant Garamond',cursive; font-size:2.2rem; line-height:1.1; margin:2px 0 2px;
+      background:linear-gradient(180deg,#f2cf72 0%,#c98f2a 38%,#8a5a16 72%,#d9a53f 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+    .thanks-sub { font-size:.85rem; color:#7a4a5c; margin:0 0 6px; line-height:1.35; }
+    .share-hint { font-size:.78rem; color:#7a4a5c; margin:6px 0 2px; text-align:center; }
+    .toast-msg { position:fixed; left:50%; bottom:96px; transform:translate(-50%,20px); max-width:88vw; background:rgba(92,59,74,.95); color:#fff; padding:10px 16px; border-radius:14px;
+      font-size:.88rem; line-height:1.3; text-align:center; opacity:0; pointer-events:none; transition:.35s; z-index:60; }
+    .toast-msg.show { opacity:1; transform:translate(-50%,0); }
+
+    .rsvp-box { display:none; text-align:center; background:linear-gradient(145deg,#fff9fb,#ffedf3); border:3px double #c99a3b; border-radius:26px; padding:14px 14px 12px; box-shadow:0 12px 28px rgba(112,64,82,.2); }
+    .guest-mode .rsvp-box { display:block; }
+    .guest-mode .missions-title, .guest-mode .missions-sub, .guest-mode .missions-grid, .guest-mode .big-question-box, .guest-mode .certificate-modal,
+    .guest-mode .fam-sep, .guest-mode #famGpLabel, .guest-mode #famGodparents, .guest-mode .envelope-bottom-text .godparents-label { display:none !important; }
+    .rsvp-input { width:100%; padding:10px 12px; border:1.5px solid #e3c3cf; border-radius:14px; font:inherit; font-size:.95rem; background:#fff; margin:4px 0 8px; text-align:center; color:#5c3b4a; }
+    .rsvp-input.wish-error { border-color:#d6405f; }
+    .rsvp-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.9rem; font-weight:600; color:#7a4a5c; margin:2px 4px 8px; }
+    .rsvp-stepper { display:flex; align-items:center; gap:12px; }
+    .rsvp-stepper button { width:36px; height:36px; border-radius:50%; border:1.5px solid #c99a45; background:#fffafd; color:#8b5e2b; font-size:1.3rem; line-height:1; cursor:pointer; }
+    .rsvp-stepper b { min-width:22px; font-size:1.2rem; color:#8e5369; }
+    .rsvp-thanks { display:none; margin-top:8px; font-weight:700; color:#8e5369; font-size:.92rem; line-height:1.35; }
+
+    .cameo-inner { position:relative; }
+    .cameo-inner img.g-extra { position:absolute; inset:0; width:100% !important; height:100% !important; max-height:none !important; object-fit:contain !important; background:#fce8ef; opacity:0; transition:opacity .9s ease; }
+    .cameo-inner.has-gallery { cursor:pointer; }
+    .cameo-inner.has-gallery #babyPhotoImg { opacity:0; transition:opacity .9s ease; }
+    .cameo-inner.has-gallery img.g-on { opacity:1 !important; }
+    .g-dots { position:absolute; left:0; right:0; bottom:8px; display:flex; justify-content:center; gap:6px; z-index:3; }
+    .g-dots i { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.6); box-shadow:0 0 0 1px rgba(150,100,40,.35); }
+    .g-dots i.on { background:#c99a45; width:18px; border-radius:6px; }
+
+    /* ===== FIRMAS: padrino y madrina por separado ===== */
+    .sig-pads { display:grid; gap:8px; grid-template-columns:1fr; }
+    .sig-pads.n2 { grid-template-columns:1fr 1fr; }
+    .sig-name { text-align:center; margin-top:3px; line-height:1.15; }
+    .sig-name b { display:block; font-size:.86rem; color:#5c3b4a; overflow-wrap:anywhere; }
+    .sig-name span { font-size:.72rem; color:#8b5e2b; }
+    .sig-clear { background:none; border:none; padding:0; font:inherit; font-size:.72rem; color:#c0557a; text-decoration:underline; cursor:pointer; }
+    .signed-preview { max-height:100px !important; max-width:100% !important; border-bottom:none !important; margin:6px auto !important; }
+
+    /* aviso de firma flotante: no mueve el diseño mientras se firma */
+    #questionBox { position:relative; }
+    .sig-warning-box.visible { position:absolute; left:10px; right:10px; bottom:10px; margin:0 !important; z-index:15; font-size:.85rem !important;
+      box-shadow:0 10px 26px rgba(112,64,82,.35); background:#fff6ee; }
+    @media (max-height:760px) { .thanks-sub { display:none; } }
   </style>
 </head>
 <body>
@@ -1323,9 +1446,9 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         <div class="signature-area" id="signatureAreaBox">
           <div class="sig-header">
             <span id="sigPromptText">✍️ Firmen aquí con su dedo:</span>
-            <button type="button" class="clear-sig-btn" id="clearSigBtn">Borrar firma</button>
+            <button type="button" class="clear-sig-btn" id="clearSigBtn">Borrar firmas</button>
           </div>
-          <canvas id="signatureCanvas"></canvas>
+          <div class="sig-pads" id="sigPads"></div>
         </div>
 
         <!-- Validación Suave de Firma -->
@@ -1350,6 +1473,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       <!-- Certificado Oficial Desbloqueable -->
       <div class="certificate-modal" id="certificateModal">
         <div class="eyebrow">¡Es Oficial!</div>
+        <div class="thanks-script" id="thanksScript">¡Gracias!</div>
+        <p class="thanks-sub" id="thanksSub"></p>
         <h3 id="certHeaderTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; margin: 6px 0;">
           Certificado de Padrinos
         </h3>
@@ -1360,9 +1485,10 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         <img id="signedImagePreview" class="signed-preview" alt="Firma" style="display:none;" />
 
         <a id="whatsappConfirmLink" class="whatsapp-confirm-btn" href="#" target="_blank" rel="noopener">
-          📲 Enviar confirmación por WhatsApp
+          📲 Enviar certificado por WhatsApp
         </a>
 
+        <div class="share-hint">Se abrirá WhatsApp: elige el chat de los papás y envía 💌</div>
         <div class="cert-secondary-actions">
           <button type="button" class="cert-btn-outline" id="downloadCertBtn">
             📥 Guardar Certificado (PNG)
@@ -1371,6 +1497,25 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
             ✏️ Cambiar firma / texto
           </button>
         </div>
+      </div>
+
+      <!-- Versión para invitados (?r=invitados) -->
+      <div class="rsvp-box" id="rsvpBox">
+        <img id="rsvpPhoto" class="question-photo" alt="Dariana" style="display:none;" />
+        <div class="eyebrow" style="margin-bottom:6px;">Confirma tu asistencia</div>
+        <h3 class="big-question-title" id="rsvpTitle">¿Nos acompañas en mi bautizo?</h3>
+        <input type="text" id="rsvpName" class="rsvp-input" placeholder="Tu nombre (obligatorio)" autocomplete="name" />
+        <div class="rsvp-row">
+          <span>Personas que asistirán</span>
+          <div class="rsvp-stepper"><button type="button" id="rsvpMinus" aria-label="Menos">−</button><b id="rsvpCount">1</b><button type="button" id="rsvpPlus" aria-label="Más">+</button></div>
+        </div>
+        <textarea class="wish-input" id="rsvpMsg" rows="2" placeholder="Un mensaje o bendición para mí (opcional)..."></textarea>
+        <div class="wish-error-msg" id="rsvpErr">✍️ Escribe tu nombre para confirmar</div>
+        <div class="decision-buttons">
+          <button type="button" class="btn-accept-3d" id="rsvpYes">¡Sí, ahí estaremos! 🤍</button>
+          <button type="button" class="btn-playful" id="rsvpNo">No podré asistir</button>
+        </div>
+        <div class="rsvp-thanks" id="rsvpThanks"></div>
       </div>
 
     </div>
@@ -1528,6 +1673,13 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       }
     };
 
+    ROLE_CONFIG.invitados = Object.assign({}, ROLE_CONFIG.padrinos, {
+      envelopeTitle: 'Estás invitado<br>a mi Bautizo',
+      letterTitleDefault: 'Con mucho amor te invitamos',
+      bigQuestion: '¿Nos acompañas en mi bautizo?',
+      wishPlaceholder: 'Escribe un mensaje o bendición para mí...',
+      certHeader: 'Confirmación de asistencia'
+    });
     const state = {
       role: 'padrinos',
       babyName: 'Dariana Carlos Salas',
@@ -1555,6 +1707,10 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     function loadFromURL() {
       const params = new URLSearchParams(window.location.search);
       if (params.has('r') && ROLE_CONFIG[params.get('r')]) state.role = params.get('r');
+      if (state.role === 'invitados') {
+        if (!params.has('lt')) state.letterTitle = 'Con mucho amor te invitamos';
+        if (!params.has('l')) state.letter = '“Voy a recibir el sacramento del bautismo y me haría muy feliz que me acompañes a celebrarlo. Tu presencia será una bendición para mí y para mi familia.”';
+      }
       if (params.has('b')) state.babyName = params.get('b');
       if (params.has('g')) state.godparents = params.get('g');
       if (params.has('p')) state.parents = params.get('p');
@@ -1573,6 +1729,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     function setPhotoDisplay(src) {
       const img = document.getElementById('babyPhotoImg');
       const placeholder = document.getElementById('cameoPlaceholder');
+      const rp = document.getElementById('rsvpPhoto');
+      if (rp) { if (src) { rp.src = src; rp.style.display = 'block'; } else { rp.style.display = 'none'; } }
       const qp = document.getElementById('questionPhoto');
       if (qp) { if (src) { qp.src = src; qp.style.display = 'block'; } else { qp.style.display = 'none'; } }
       if (src) {
@@ -1605,6 +1763,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       document.getElementById('godparentsWishInput').placeholder = cfg.wishPlaceholder;
       document.getElementById('sigPromptText').textContent = cfg.sigPrompt;
       document.getElementById('sigWarningText').innerHTML = cfg.sigWarning;
+      if (typeof buildSigPads === 'function') buildSigPads();
       document.getElementById('acceptBtn').textContent = cfg.acceptBtn;
       document.getElementById('playfulNoBtn').textContent = cfg.playfulBtn;
 
@@ -1781,7 +1940,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     let tx = 0, ty = 0, cx = 0, cy = 0;
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
-      if (e.target && e.target.id === 'signatureCanvas') { tx = 0; ty = 0; return; }
+      if (e.target && e.target.classList && e.target.classList.contains('sig-canvas')) { tx = 0; ty = 0; return; }
       tx = (e.clientX / window.innerWidth - 0.5) * 2;
       ty = (e.clientY / window.innerHeight - 0.5) * 2;
     });
@@ -1791,7 +1950,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       cy += (ty - cy) * 0.08;
       const onCover = !document.getElementById('envelopeStage').classList.contains('hidden');
       const el = onCover ? envelopeCard : mainSheet;
-      const max = onCover ? 9 : 2;
+      const max = onCover ? 9 : 0;
       el.style.transform = `rotateY(${(cx * max).toFixed(2)}deg) rotateX(${(-cy * max).toFixed(2)}deg)`;
       el.style.setProperty('--gx', (50 + cx * 38) + '%');
       el.style.setProperty('--gy', (28 + cy * 38) + '%');
@@ -1808,6 +1967,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         const inv = document.getElementById('invitationContainer');
         inv.classList.add('visible');
         resizeSignatureCanvas();
+        [60, 400, 1000].forEach(t => setTimeout(() => window.__fitStep && window.__fitStep(), t));
       }, 750);
     });
 
@@ -1825,52 +1985,66 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     }
     setInterval(updateCountdown, 1000);
 
-    // Lienzo de Firma Digital
-    const sigCanvas = document.getElementById('signatureCanvas');
-    const sigCtx = sigCanvas.getContext('2d');
-    let drawing = false;
-    let hasSigned = false;
+    // Lienzos de Firma Digital (uno por padrino/madrina)
+    const sigPads = [];
+    let sigPadsKey = '';
+    const hasAnySig = () => sigPads.some(p => p.signed);
+    const allSigned = () => sigPads.length > 0 && sigPads.every(p => p.signed);
 
+    function sigDefs() {
+      const names = (state.godparents || '').split('&').map(n => n.trim()).filter(Boolean);
+      if (state.role === 'padrinos' && names.length >= 2) return [{ label: 'Padrino', name: names[0] }, { label: 'Madrina', name: names[1] }];
+      return [{ label: state.role === 'madrina' ? 'Madrina' : state.role === 'padrino' ? 'Padrino' : 'Padrinos', name: state.godparents }];
+    }
     function resizeSignatureCanvas() {
-      const rect = sigCanvas.getBoundingClientRect();
-      if (rect.width === 0) return;
-      sigCanvas.width = rect.width * 2;
-      sigCanvas.height = rect.height * 2;
-      sigCtx.scale(2, 2);
-      sigCtx.strokeStyle = '#3D352E';
-      sigCtx.lineWidth = 2.4;
-      sigCtx.lineCap = 'round';
-      sigCtx.lineJoin = 'round';
+      sigPads.forEach((p) => {
+        if (p.signed) return;
+        const r = p.canvas.getBoundingClientRect();
+        if (r.width === 0) return;
+        p.canvas.width = r.width * 2; p.canvas.height = r.height * 2;
+        p.cw = r.width; p.ch = r.height;
+        p.ctx.scale(2, 2);
+        p.ctx.strokeStyle = '#3D352E'; p.ctx.lineWidth = 2.4; p.ctx.lineCap = 'round'; p.ctx.lineJoin = 'round';
+      });
     }
-
-    function getPos(e) {
-      const rect = sigCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
+    function clearPad(p) { p.ctx.clearRect(0, 0, p.cw, p.ch); p.signed = false; }
+    function buildSigPads() {
+      const defs = sigDefs();
+      const key = defs.map(d => d.label + ':' + d.name).join('|');
+      if (key === sigPadsKey) return;
+      sigPadsKey = key;
+      const box = document.getElementById('sigPads');
+      box.innerHTML = ''; sigPads.length = 0;
+      box.className = 'sig-pads n' + defs.length;
+      defs.forEach((d) => {
+        const wrap = document.createElement('div'); wrap.className = 'sig-pad';
+        const canvas = document.createElement('canvas'); canvas.className = 'sig-canvas';
+        const nm = document.createElement('div'); nm.className = 'sig-name';
+        const b = document.createElement('b'); b.textContent = d.name;
+        const sp = document.createElement('span'); sp.textContent = d.label + ' · ';
+        const clr = document.createElement('button'); clr.type = 'button'; clr.className = 'sig-clear'; clr.textContent = 'borrar';
+        sp.appendChild(clr); nm.appendChild(b); nm.appendChild(sp);
+        wrap.appendChild(canvas); wrap.appendChild(nm); box.appendChild(wrap);
+        const p = { canvas, ctx: canvas.getContext('2d'), name: d.name, label: d.label, signed: false, drawing: false, cw: 300, ch: 70 };
+        sigPads.push(p);
+        const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (p.cw / r.width), y: (e.clientY - r.top) * (p.ch / r.height) }; };
+        canvas.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+          p.drawing = true; document.getElementById('sigWarningBox').classList.remove('visible');
+          const pt = pos(e); p.ctx.beginPath(); p.ctx.moveTo(pt.x, pt.y);
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!p.drawing) return;
+          const pt = pos(e); p.ctx.lineTo(pt.x, pt.y); p.ctx.stroke(); p.signed = true;
+        });
+        ['pointerup', 'pointercancel'].forEach(ev => canvas.addEventListener(ev, () => { p.drawing = false; }));
+        clr.addEventListener('click', () => clearPad(p));
+      });
+      resizeSignatureCanvas();
+      setTimeout(resizeSignatureCanvas, 300);
     }
-
-    function onStartDraw(e) {
-      drawing = true;
-      hasSigned = true;
-      document.getElementById('sigWarningBox').classList.remove('visible');
-      const p = getPos(e);
-      sigCtx.beginPath();
-      sigCtx.moveTo(p.x, p.y);
-    }
-
-    sigCanvas.addEventListener('mousedown', onStartDraw);
-    sigCanvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); });
-    window.addEventListener('mouseup', () => { drawing = false; });
-
-    sigCanvas.addEventListener('touchstart', onStartDraw, { passive: true });
-    sigCanvas.addEventListener('touchmove', (e) => { if (!drawing) return; const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); }, { passive: true });
-    sigCanvas.addEventListener('touchend', () => { drawing = false; });
-
-    document.getElementById('clearSigBtn').addEventListener('click', () => {
-      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
-      hasSigned = false;
-    });
+    buildSigPads();
+    document.getElementById('clearSigBtn').addEventListener('click', () => sigPads.forEach(clearPad));
 
     // Botón juguetón
     let playfulCount = 0;
@@ -1881,12 +2055,26 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       playCeremonialChime(523.25, 250);
     });
 
+    function buildSigPreview() {
+      if (!hasAnySig()) return null;
+      const n = sigPads.length, W = n === 2 ? 520 : 320, H = 130, colW = W / n;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const x = c.getContext('2d'); x.textAlign = 'center';
+      sigPads.forEach((p, i) => {
+        const cxp = colW * i + colW / 2;
+        if (p.signed) { const sw = Math.min(colW - 40, 230), sh = Math.min(76, sw * p.canvas.height / p.canvas.width); x.drawImage(p.canvas, cxp - sw / 2, 80 - sh, sw, sh); }
+        x.fillStyle = '#C99A45'; x.fillRect(colW * i + 20, 84, colW - 40, 2);
+        x.fillStyle = '#5C3B4A'; x.font = '700 20px Georgia, serif'; x.fillText(p.name, cxp, 110);
+        x.fillStyle = '#8B5E2B'; x.font = 'italic 14px Georgia, serif'; x.fillText(p.label, cxp, 127);
+      });
+      return c.toDataURL('image/png');
+    }
     // Finalizar Aceptación y Mostrar Certificado
     function wishOk() {
       const w = document.getElementById('godparentsWishInput');
       const m = document.getElementById('wishErrorMsg');
       if (!w.value.trim()) {
-        w.classList.add('wish-error'); m.style.display = 'block';
+        w.classList.add('wish-error'); m.style.display = 'block'; window.__fitStep && window.__fitStep();
         w.scrollIntoView({ behavior: 'smooth', block: 'center' }); w.focus();
         return false;
       }
@@ -1902,6 +2090,14 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       if (!wishOk()) return;
       const cfg = ROLE_CONFIG[state.role] || ROLE_CONFIG.padrinos;
       launchConfetti();
+      setTimeout(launchConfetti, 1600);
+      (function () {
+        const names = (state.godparents || '').split('&').map(n => n.trim().split(/\s+/)[0]).filter(Boolean).join(' y ');
+        document.getElementById('thanksScript').textContent = '¡Gracias' + (names ? ', ' + names : '') + '!';
+        document.getElementById('thanksSub').textContent = state.role === 'padrinos'
+          ? 'Con ustedes a mi lado, mi bautizo será un día lleno de bendiciones. ¡Los quiero mucho!'
+          : 'Contigo a mi lado, mi bautizo será un día lleno de bendiciones. ¡Te quiero mucho!';
+      })();
       playCeremonialChime(523.25, 300);
       setTimeout(() => playCeremonialChime(659.25, 300), 150);
       setTimeout(() => playCeremonialChime(783.99, 600), 300);
@@ -1911,14 +2107,11 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       const cert = document.getElementById('certificateModal');
       cert.classList.add('visible');
       document.getElementById('stepNav').style.display = 'none';
+      setTimeout(() => window.__fitStep && window.__fitStep(), 60);
 
       const sigImg = document.getElementById('signedImagePreview');
-      if (hasSigned) {
-        sigImg.src = sigCanvas.toDataURL();
-        sigImg.style.display = 'block';
-      } else {
-        sigImg.style.display = 'none';
-      }
+      const prevSrc = buildSigPreview();
+      if (prevSrc) { sigImg.src = prevSrc; sigImg.style.display = 'block'; } else { sigImg.style.display = 'none'; }
 
       const wish = document.getElementById('godparentsWishInput').value.trim();
       const msg = cfg.waMessage(state.babyName, wish);
@@ -1933,8 +2126,16 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
     document.getElementById('acceptBtn').addEventListener('click', () => {
       if (!wishOk()) return;
-      if (!hasSigned) {
+      if (!allSigned()) {
+        const missing = sigPads.filter(p => !p.signed);
+        const wt = document.getElementById('sigWarningText');
+        if (sigPads.length > 1 && missing.length < sigPads.length) {
+          wt.innerHTML = '<strong>Falta la firma de ' + missing.map(p => p.name + ' (' + p.label.toLowerCase() + ')').join(' y ') + '.</strong> Pueden firmar antes de confirmar o continuar directo.';
+        } else {
+          wt.innerHTML = (ROLE_CONFIG[state.role] || ROLE_CONFIG.padrinos).sigWarning;
+        }
         document.getElementById('sigWarningBox').classList.add('visible');
+        window.__fitStep && window.__fitStep();
         return;
       }
       finalizeAcceptance();
@@ -1942,7 +2143,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
     document.getElementById('focusSigBtn').addEventListener('click', () => {
       document.getElementById('sigWarningBox').classList.remove('visible');
-      sigCanvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const firstEmpty = sigPads.find(p => !p.signed) || sigPads[0];
+      if (firstEmpty) firstEmpty.canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     document.getElementById('confirmWithoutSigBtn').addEventListener('click', finalizeAcceptance);
@@ -1951,6 +2153,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       document.getElementById('certificateModal').classList.remove('visible');
       document.getElementById('questionBox').style.display = 'block';
       document.getElementById('stepNav').style.display = 'flex';
+      setTimeout(() => window.__fitStep && window.__fitStep(), 60);
     });
 
     // Descargar Certificado Oficial como PNG (con foto del bebé)
@@ -1989,7 +2192,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       ctx.fillStyle = g;
       ctx.fillRect(450 - w, y, w * 2, 2);
     }
-    document.getElementById('downloadCertBtn').addEventListener('click', async () => {
+    async function buildCertCanvas() {
       const cfg = ROLE_CONFIG[state.role] || ROLE_CONFIG.padrinos;
       try { await document.fonts.load('700 48px "Cormorant Garamond"'); await document.fonts.load('italic 600 28px "Cormorant Garamond"'); } catch (e) {}
       const photo = await loadCertPhoto(state.photoData);
@@ -2031,18 +2234,16 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       ctx.fillStyle = '#C99A45'; ctx.font = '26px serif'; ctx.fillText('✦', W / 2, y + 9);
 
       if (photo) {
-        const cy = y + 55 + 120, r = 118;
-        const ring = ctx.createLinearGradient(W / 2 - r, cy - r, W / 2 + r, cy + r);
+        const y0 = y, boxW = 250, boxH = 236, top = y0 + 69;
+        const sc = Math.min(boxW / photo.width, boxH / photo.height);
+        const pw = photo.width * sc, ph = photo.height * sc, px = W / 2 - pw / 2, py = top + (boxH - ph) / 2;
+        const rr = (x, yy, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, yy); ctx.arcTo(x + w, yy, x + w, yy + h, r); ctx.arcTo(x + w, yy + h, x, yy + h, r); ctx.arcTo(x, yy + h, x, yy, r); ctx.arcTo(x, yy, x + w, yy, r); ctx.closePath(); };
+        const ring = ctx.createLinearGradient(px - 14, py - 14, px + pw + 14, py + ph + 14);
         ring.addColorStop(0, '#FFF0C6'); ring.addColorStop(0.5, '#B8832F'); ring.addColorStop(1, '#FFF5D9');
-        ctx.beginPath(); ctx.arc(W / 2, cy, r + 14, 0, Math.PI * 2); ctx.fillStyle = ring; ctx.fill();
-        ctx.beginPath(); ctx.arc(W / 2, cy, r + 5, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
-        ctx.save();
-        ctx.beginPath(); ctx.arc(W / 2, cy, r, 0, Math.PI * 2); ctx.clip();
-        const sc = Math.max((2 * r) / photo.width, (2 * r) / photo.height);
-        const pw = photo.width * sc, ph = photo.height * sc;
-        ctx.drawImage(photo, W / 2 - pw / 2, cy - ph / 2, pw, ph);
-        ctx.restore();
-        y = cy + r + 70;
+        rr(px - 14, py - 14, pw + 28, ph + 28, 26); ctx.fillStyle = ring; ctx.fill();
+        rr(px - 5, py - 5, pw + 10, ph + 10, 20); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.save(); rr(px, py, pw, ph, 16); ctx.clip(); ctx.drawImage(photo, px, py, pw, ph); ctx.restore();
+        y = y0 + 363;
       } else {
         y += 70;
       }
@@ -2081,28 +2282,68 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       }
 
       y += 25;
-      if (hasSigned) {
-        const sw = 360, sh = Math.min(120, sw * sigCanvas.height / sigCanvas.width);
-        ctx.drawImage(sigCanvas, W / 2 - sw / 2, y, sw, sh);
-        y += sh + 8;
-      } else {
-        y += 70;
+      {
+        const cols = sigPads.length || 1, colW = cols === 2 ? 380 : 420, sigH = 110;
+        const centers = cols === 2 ? [W / 2 - 215, W / 2 + 215] : [W / 2];
+        sigPads.forEach((p, i) => {
+          const cxp = centers[i];
+          if (p.signed) {
+            const sw = Math.min(300, colW - 40), sh = Math.min(sigH, sw * p.canvas.height / p.canvas.width);
+            ctx.drawImage(p.canvas, cxp - sw / 2, y + (sigH - sh), sw, sh);
+          }
+          ctx.fillStyle = '#C99A45'; ctx.fillRect(cxp - colW / 2 + 20, y + sigH + 6, colW - 40, 2);
+          ctx.fillStyle = '#4A3340'; fitText(ctx, p.name, colW - 40, 30, 700, 'normal');
+          ctx.fillText(p.name, cxp, y + sigH + 44);
+          ctx.fillStyle = '#6F5260'; ctx.font = 'italic 600 22px "Cormorant Garamond", Georgia, serif';
+          ctx.fillText(p.label, cxp, y + sigH + 72);
+        });
+        y += sigH + 72;
       }
-      ctx.fillStyle = '#C99A45';
-      ctx.fillRect(W / 2 - 190, y, 380, 2);
-      y += 32;
-      ctx.fillStyle = '#6F5260';
-      ctx.font = '600 22px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('Firma Oficial', W / 2, y);
 
       ctx.fillStyle = '#946526';
       fitText(ctx, `Con cariño, ${state.parents}`, 760, 26, 600, 'italic');
       ctx.fillText(`Con cariño, ${state.parents}`, W / 2, H - 82);
 
+      return c;
+    }
+    function downloadCertCanvas(c) {
       const link = document.createElement('a');
       link.download = `Certificado_${state.babyName.replace(/\s+/g, '_')}.png`;
       link.href = c.toDataURL('image/png');
       link.click();
+    }
+    document.getElementById('downloadCertBtn').addEventListener('click', async () => {
+      downloadCertCanvas(await buildCertCanvas());
+    });
+    function showToast(t) {
+      let el = document.getElementById('toastMsg');
+      if (!el) { el = document.createElement('div'); el.id = 'toastMsg'; el.className = 'toast-msg'; document.body.appendChild(el); }
+      el.textContent = t; el.classList.add('show');
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove('show'), 5200);
+    }
+    // 1) Compartir certificado con la imagen adjunta (celular) o descargar + abrir WhatsApp (computadora)
+    document.getElementById('whatsappConfirmLink').addEventListener('click', async (e) => {
+      e.preventDefault();
+      const link = e.currentTarget;
+      if (link.dataset.busy) return;
+      link.dataset.busy = '1';
+      const cfg = ROLE_CONFIG[state.role] || ROLE_CONFIG.padrinos;
+      const wish = document.getElementById('godparentsWishInput').value.trim();
+      const msg = cfg.waMessage(state.babyName, wish);
+      try {
+        const c = await buildCertCanvas();
+        const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+        const file = new File([blob], `Certificado_${state.babyName.replace(/\s+/g, '_')}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], text: msg, title: cfg.certHeader }); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        downloadCertCanvas(c);
+        showToast('Se guardó el certificado 📥 Adjúntalo en el chat de WhatsApp que se abrirá 📎');
+        setTimeout(() => window.open(link.href, '_blank'), 900);
+      } catch (err) {
+        window.open(link.href, '_blank');
+      } finally { delete link.dataset.busy; }
     });
 
     // Confeti
@@ -2257,7 +2498,14 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     (function () {
       const sheet = document.getElementById('mainSheet');
       const pick = (sel) => Array.from(sheet.children).filter(el => el.matches(sel));
-      const groups = [
+      const GUEST = new URLSearchParams(window.location.search).get('r') === 'invitados';
+      if (GUEST) document.body.classList.add('guest-mode');
+      const groups = GUEST ? [
+        ['.section-header', '.cameo-wrapper'],
+        ['.letter-box', '.family-card'],
+        ['.event-card', '.te-esperamos'],
+        ['.rsvp-box']
+      ] : [
         ['.section-header', '.cameo-wrapper'],
         ['.letter-box', '.family-card'],
         ['.missions-title', '.missions-sub', '.missions-grid'],
@@ -2268,6 +2516,10 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         const d = document.createElement('div');
         d.className = 'step';
         sels.forEach(sel => pick(sel).forEach(el => d.appendChild(el)));
+        const fitWrap = document.createElement('div');
+        fitWrap.className = 'step-fit';
+        while (d.firstChild) fitWrap.appendChild(d.firstChild);
+        d.appendChild(fitWrap);
         return d;
       });
       const nav = document.createElement('div');
@@ -2306,6 +2558,18 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
           }
         }, 1000);
       }
+      function fit() {
+        const d = steps[cur]; if (!d) return;
+        const w = d.firstElementChild; if (!w) return;
+        w.style.zoom = 1;
+        const cs = getComputedStyle(d);
+        const avail = d.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const need = w.offsetHeight;
+        if (avail > 0 && need > avail) w.style.zoom = Math.max(0.5, (avail / need) * 0.985).toFixed(3);
+      }
+      window.__fitStep = fit;
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
       function show(n, goingBack) {
         cur = n;
         steps.forEach((d, i) => {
@@ -2313,6 +2577,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
           if (i === n) { void d.offsetWidth; d.classList.add('active'); if (goingBack) d.classList.add('back'); }
         });
         dots.forEach((d, i) => d.classList.toggle('on', i === n));
+        requestAnimationFrame(fit); setTimeout(fit, 350); setTimeout(fit, 1200);
         back.classList.toggle('off', n === 0);
         next.classList.toggle('off', n === steps.length - 1);
         clearInterval(waitI);
@@ -2321,11 +2586,68 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         if (!seen.has(n) && n < steps.length - 1) startWait();
         seen.add(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        if (n === steps.length - 1) setTimeout(() => { if (!hasSigned) resizeSignatureCanvas(); }, 750);
+        if (n === steps.length - 1) setTimeout(resizeSignatureCanvas, 750);
       }
       next.addEventListener('click', () => { if (cur < steps.length - 1) show(cur + 1, false); });
       back.addEventListener('click', () => { if (cur > 0) show(cur - 1, true); });
       show(0, false);
+    })();
+
+
+    // ===== Versión invitados: confirmar asistencia por WhatsApp =====
+    (function () {
+      let count = 1;
+      const $ = (id) => document.getElementById(id);
+      const waNum = () => { let n = (state.whatsapp || '').replace(/\D/g, ''); if (n.length === 10) n = '52' + n; return n; };
+      const setCount = (n) => { count = Math.max(1, Math.min(20, n)); $('rsvpCount').textContent = count; };
+      $('rsvpMinus').addEventListener('click', () => setCount(count - 1));
+      $('rsvpPlus').addEventListener('click', () => setCount(count + 1));
+      $('rsvpName').addEventListener('input', () => { if ($('rsvpName').value.trim()) { $('rsvpErr').style.display = 'none'; $('rsvpName').classList.remove('wish-error'); } });
+      function send(yes) {
+        const name = $('rsvpName').value.trim();
+        if (!name) {
+          $('rsvpErr').style.display = 'block'; $('rsvpName').classList.add('wish-error'); $('rsvpName').focus();
+          window.__fitStep && window.__fitStep(); return;
+        }
+        const note = $('rsvpMsg').value.trim();
+        const msg = yes
+          ? `¡Hola! Soy ${name}. Confirmo mi asistencia al bautizo de ${state.babyName} 🤍🕊️\nAsistiremos ${count} ${count === 1 ? 'persona' : 'personas'}.` + (note ? `\n\nMi mensaje: "${note}"` : '')
+          : `¡Hola! Soy ${name}. Lamentablemente no podré asistir al bautizo de ${state.babyName}, pero les mando muchas bendiciones 🤍` + (note ? `\n\nMi mensaje: "${note}"` : '');
+        const n = waNum();
+        const url = n ? `https://wa.me/${n}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        if (yes) { launchConfetti(); playCeremonialChime(523.25, 300); setTimeout(() => playCeremonialChime(783.99, 500), 200); }
+        $('rsvpThanks').textContent = yes ? `¡Gracias, ${name.split(/\s+/)[0]}! Se abrió WhatsApp para enviar tu confirmación 💌` : `Gracias por avisar, ${name.split(/\s+/)[0]}. ¡Te mandamos un abrazo! 🤍`;
+        $('rsvpThanks').style.display = 'block';
+        window.__fitStep && window.__fitStep();
+        window.open(url, '_blank');
+      }
+      $('rsvpYes').addEventListener('click', () => send(true));
+      $('rsvpNo').addEventListener('click', () => send(false));
+    })();
+
+    // ===== Carrusel de fotos (se activa si hay fotos extra en GALLERY_EXTRA) =====
+    const GALLERY_EXTRA = [];
+    (function () {
+      if (!GALLERY_EXTRA.length) return;
+      const box = document.getElementById('cameoPhotoBox');
+      const main = document.getElementById('babyPhotoImg');
+      const slides = [main];
+      GALLERY_EXTRA.forEach((src) => {
+        const im = document.createElement('img'); im.src = src; im.alt = 'Foto de Dariana'; im.className = 'g-extra'; box.appendChild(im); slides.push(im);
+      });
+      const dots = document.createElement('div'); dots.className = 'g-dots';
+      slides.forEach(() => dots.appendChild(document.createElement('i')));
+      box.appendChild(dots);
+      box.classList.add('has-gallery');
+      let cur = 0, timer = null;
+      function go(n) {
+        cur = (n + slides.length) % slides.length;
+        slides.forEach((im, i) => im.classList.toggle('g-on', i === cur));
+        Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === cur));
+      }
+      function restart() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 4200); }
+      box.addEventListener('click', () => { go(cur + 1); restart(); });
+      go(0); restart();
     })();
 
     ['🦋','🦋','🦋'].forEach((e, i) => {

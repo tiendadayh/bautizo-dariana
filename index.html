@@ -1481,6 +1481,25 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .family-card .fam-names { font-size:clamp(1.35rem, 6.6vw, 1.85rem) !important; }
     }
 
+    /* ---------- Pantalla de la pregunta: sin tarjeta blanca ---------- */
+    .ask-box { background:none !important; border:none !important; box-shadow:none !important; }
+    .ask-box::after { display:none !important; }
+    .ask-box .ask-quote, .ask-box .eyebrow { text-shadow:0 0 10px rgba(255,255,255,.95), 0 0 22px rgba(255,255,255,.7) !important; }
+    .ask-box .ask-title, .ask-box .big-question-title { text-shadow:0 0 12px rgba(255,255,255,.95), 0 0 24px rgba(255,255,255,.7), 0 2px 4px rgba(120,80,20,.15) !important; }
+
+    .skip-sign-btn { display:none; margin:14px auto 0; padding:11px 22px; border-radius:999px; border:1.5px solid #c99a45; background:#fffafd; color:#8b5e2b;
+      font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:.92rem; cursor:pointer; box-shadow:0 3px 0 #ecd2a0, 0 8px 14px rgba(112,64,82,.16); }
+    body.replaying .skip-sign-btn { display:block; }
+    .skip-sign-btn:active { transform:translateY(2px); box-shadow:0 1px 0 #ecd2a0; }
+
+    /* ---------- Fecha: marco dorado con el fondo rosa a la vista (sin relleno blanco) ---------- */
+    .event-card { filter:none !important; background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+      border:1.5px solid rgba(201,154,69,.75) !important;
+      box-shadow:0 0 0 4px #c99a45, 0 0 0 7px #f6dc9a, 0 0 0 10px #a97420, 0 18px 34px rgba(112,64,82,.2) !important; }
+    .event-card .eyebrow, .event-card .event-info-line, .event-card .time-unit {
+      text-shadow:0 0 10px rgba(255,255,255,.95), 0 0 20px rgba(255,255,255,.7); }
+    .event-card .time-box { background:rgba(255,250,252,.55) !important; }
+
   </style>
 </head>
 <body>
@@ -2861,7 +2880,6 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         if (n === (GUEST ? LAST : SIGN)) setTimeout(resizeSignatureCanvas, 750);
       }
       next.addEventListener('click', () => {
-        if (replay && ASK && cur === SIGN - 1) { show(LAST, false); return; } // al repasar, se salta la firma
         if (ASK && (cur === 0 || cur === SIGN)) return;
         if (cur < LAST) show(cur + 1, false);
       });
@@ -2890,9 +2908,16 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         again.type = 'button'; again.id = 'replayBtn'; again.className = 'replay-btn';
         again.textContent = '↺ Volver a ver la invitación';
         steps[LAST].firstElementChild.appendChild(again);
+        // En el paso de la firma, al repasar: opción de omitir si ya firmaron
+        const skip = document.createElement('button');
+        skip.type = 'button'; skip.id = 'skipSignBtn'; skip.className = 'skip-sign-btn';
+        skip.textContent = 'Omitir, ya firmé';
+        steps[SIGN].firstElementChild.appendChild(skip);
+        skip.addEventListener('click', () => { window.__goEvent && window.__goEvent(); });
         again.addEventListener('click', () => {
           // Vuelve al principio: el sobre cerrado; se abre otra vez con el sello
           replay = true;
+          document.body.classList.add('replaying');
           document.getElementById('invitationContainer').classList.remove('visible');
           document.getElementById('envelopeCard').classList.remove('opening');
           document.getElementById('envelopeStage').classList.remove('hidden');

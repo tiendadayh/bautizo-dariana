@@ -1538,6 +1538,26 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       .flip-card-inner { background:rgba(255,250,252,.55) !important; }
       .step-nav { background:rgba(255,246,250,.9) !important; }
     }
+  
+    /* ===== CELULAR: IMAGEN A PANTALLA COMPLETA, SIN FONDO ROSA DETRÁS ===== */
+    @media (max-width:520px) {
+      html, body { background:none !important; background-color:#fbe3ec !important; }
+      body::after, body::before, .particles-bg, .bf { display:none !important; }
+      body { padding:0 !important; margin:0 !important; }
+      .envelope-stage { position:fixed !important; inset:0 !important; width:100vw !important; max-width:none !important; height:100dvh; }
+      .envelope-stage.hidden { position:fixed !important; }
+      .envelope-card { width:100% !important; height:100% !important; max-height:none !important; aspect-ratio:auto !important;
+        border:none !important; border-radius:0 !important; box-shadow:none !important; animation:none !important; padding:70px 26px 56px !important; }
+      .envelope-card::after { inset:12px !important; }
+      .envelope-border-inner { inset:12px !important; }
+      body:has(.invitation-container.visible) { height:100dvh; }
+      .invitation-container.visible { position:fixed !important; inset:0 !important; width:100vw !important; max-width:none !important; height:100dvh !important;
+        padding:0 !important; margin:0 !important; }
+      .main-3d-sheet { flex:1 1 auto !important; width:100% !important; height:100% !important; border:none !important; border-radius:0 !important; box-shadow:none !important; }
+      .main-3d-sheet::after { inset:12px !important; top:12px !important; left:12px !important; right:12px !important; }
+      .step.active { padding:64px 26px 14px !important; }
+      .main-3d-sheet > .step-nav { margin:6px 22px 22px !important; }
+    }
   </style>
 </head>
 <body>

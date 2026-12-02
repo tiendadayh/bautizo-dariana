@@ -1274,6 +1274,15 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
     .sig-warning-box.visible { position:absolute; left:10px; right:10px; bottom:10px; margin:0 !important; z-index:15; font-size:.85rem !important;
       box-shadow:0 10px 26px rgba(112,64,82,.35); background:#fff6ee; }
     @media (max-height:760px) { .thanks-sub { display:none; } }
+
+    /* ===== Pantalla de pregunta (primero) ===== */
+    .ask-box { display:none; text-align:center; background:rgba(255,250,252,.9); border:1.5px solid rgba(193,145,72,.6); border-radius:24px;
+      padding:16px 14px 14px; box-shadow:0 10px 25px rgba(112,64,82,.12), inset 0 0 0 3px rgba(255,244,247,.9); }
+    body:not(.guest-mode) .ask-box { display:block; }
+    .ask-box .question-photo { max-height:clamp(110px, calc(100dvh - 540px), 250px) !important; max-width:72%; margin-bottom:10px; }
+    .ask-box .question-photo[style*="block"] { display:block !important; }
+    .ask-sub { font-size:.9rem; color:#7a4a5c; margin:0 0 12px; }
+    @media (min-width:900px) { .ask-box { max-width:620px; margin-left:auto; margin-right:auto; width:100%; padding:22px 24px 20px; } .ask-box .question-photo { max-height:clamp(130px, calc(100dvh - 520px), 300px) !important; } }
   </style>
 </head>
 <body>
@@ -1314,7 +1323,6 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
       <div class="envelope-bottom-text">
         <div class="godparents-label" id="coverGodparentsNames">Luis Segovia & Claudia Higuera</div>
-        <div class="tap-hint">Toca el sello dorado para descubrir el mensaje</div>
       </div>
     </div>
   </div>
@@ -1432,13 +1440,24 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
 
       <div class="te-esperamos">Te esperamos</div>
 
-      <!-- Gran Pregunta + Firma Digital + Cápsula del Tiempo -->
-      <div class="big-question-box" id="questionBox">
+      <!-- Pantalla 1: la pregunta -->
+      <div class="ask-box" id="askBox">
         <img id="questionPhoto" class="question-photo" alt="Dariana" style="display:none;" />
         <div class="eyebrow" style="margin-bottom: 6px;">Llegó el momento</div>
         <h3 class="big-question-title" id="displayBigQuestion">¿Quieren ser mis Padrinos de Bautizo?</h3>
+        <p class="ask-sub">Toca el botón dorado para responder 🤍</p>
+        <div class="decision-buttons">
+          <button type="button" class="btn-accept-3d" id="askYesBtn">¡Sí, aceptamos con todo el corazón! 🤍</button>
+          <button type="button" class="btn-playful" id="playfulNoBtn">Déjennos pensarlo un segundo...</button>
+        </div>
+      </div>
 
-        <p class="how-to">Para responder, solo toca el botón dorado de abajo. Escribir un deseo es obligatorio; firmar es opcional.</p>
+      <!-- Último paso: deseo + firmas -->
+      <div class="big-question-box" id="questionBox">
+        <div class="eyebrow" style="margin-bottom: 6px;">Último paso</div>
+        <h3 class="big-question-title" id="signTitle">Dejen su deseo y firmen</h3>
+
+        <p class="how-to">Escribir un deseo es obligatorio; firmar es opcional.</p>
 
         <textarea class="wish-input" id="godparentsWishInput" rows="2" placeholder="Escriban aquí un deseo o bendición para mi futuro (obligatorio)..."></textarea>
         <div class="wish-error-msg" id="wishErrorMsg">✍️ Escribe un deseo para poder continuar</div>
@@ -1461,12 +1480,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         </div>
 
         <div class="decision-buttons">
-          <button type="button" class="btn-accept-3d" id="acceptBtn">
-            ¡Sí, aceptamos con todo el corazón! 🤍
-          </button>
-          <button type="button" class="btn-playful" id="playfulNoBtn">
-            Déjennos pensarlo un segundo...
-          </button>
+          <button type="button" class="btn-accept-3d" id="acceptBtn">Sellar compromiso 🤍</button>
         </div>
       </div>
 
@@ -1764,7 +1778,8 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       document.getElementById('sigPromptText').textContent = cfg.sigPrompt;
       document.getElementById('sigWarningText').innerHTML = cfg.sigWarning;
       if (typeof buildSigPads === 'function') buildSigPads();
-      document.getElementById('acceptBtn').textContent = cfg.acceptBtn;
+      document.getElementById('askYesBtn').textContent = cfg.acceptBtn;
+      document.getElementById('signTitle').textContent = state.role === 'padrinos' ? 'Dejen su deseo y firmen' : 'Deja tu deseo y firma';
       document.getElementById('playfulNoBtn').textContent = cfg.playfulBtn;
 
       document.getElementById('certHeaderTitle').textContent = cfg.certHeader;
@@ -2053,6 +2068,17 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       this.textContent = cfg.playfulPhrases[playfulCount % cfg.playfulPhrases.length];
       playfulCount++;
       playCeremonialChime(523.25, 250);
+    });
+
+    // Pantalla 1: al decir que sí se revela toda la información
+    document.getElementById('askYesBtn').addEventListener('click', function () {
+      if (this.dataset.done) return;
+      this.dataset.done = '1';
+      launchConfetti();
+      playCeremonialChime(523.25, 300);
+      setTimeout(() => playCeremonialChime(783.99, 500), 200);
+      showToast(state.role === 'padrinos' ? '¡Gracias! 🤍 Ahora sí, les cuento todo ✨' : '¡Gracias! 🤍 Ahora sí, te cuento todo ✨');
+      setTimeout(() => { window.__goStep && window.__goStep(1); }, 1300);
     });
 
     function buildSigPreview() {
@@ -2500,12 +2526,14 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       const pick = (sel) => Array.from(sheet.children).filter(el => el.matches(sel));
       const GUEST = new URLSearchParams(window.location.search).get('r') === 'invitados';
       if (GUEST) document.body.classList.add('guest-mode');
+      const ASK = !GUEST; // el primer paso es la pregunta de padrinos
       const groups = GUEST ? [
         ['.section-header', '.cameo-wrapper'],
         ['.letter-box', '.family-card'],
         ['.event-card', '.te-esperamos'],
         ['.rsvp-box']
       ] : [
+        ['.ask-box'],
         ['.section-header', '.cameo-wrapper'],
         ['.letter-box', '.family-card'],
         ['.missions-title', '.missions-sub', '.missions-grid'],
@@ -2534,7 +2562,7 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
       const back = nav.querySelector('#stepBack');
       const next = nav.querySelector('#stepNext');
       let cur = 0;
-      const NEXT_DELAY_S = 15; // segundos antes de que aparezca "Siguiente"
+      const NEXT_DELAY_S = 20; // segundos antes de que aparezca "Siguiente"
       const seen = new Set();
       let waitI = null;
       const hint = document.createElement('div');
@@ -2578,18 +2606,20 @@ button:focus-visible,a:focus-visible { outline:3px solid #d8ad5e; outline-offset
         });
         dots.forEach((d, i) => d.classList.toggle('on', i === n));
         requestAnimationFrame(fit); setTimeout(fit, 350); setTimeout(fit, 1200);
-        back.classList.toggle('off', n === 0);
-        next.classList.toggle('off', n === steps.length - 1);
+        back.classList.toggle('off', n <= (ASK ? 1 : 0));
+        next.classList.toggle('off', n === steps.length - 1 || (ASK && n === 0));
+        nav.style.visibility = (ASK && n === 0) ? 'hidden' : 'visible';
         clearInterval(waitI);
         hint.classList.remove('show');
         next.classList.remove('wait');
-        if (!seen.has(n) && n < steps.length - 1) startWait();
+        if (!seen.has(n) && n < steps.length - 1 && !(ASK && n === 0)) startWait();
         seen.add(n);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (n === steps.length - 1) setTimeout(resizeSignatureCanvas, 750);
       }
-      next.addEventListener('click', () => { if (cur < steps.length - 1) show(cur + 1, false); });
-      back.addEventListener('click', () => { if (cur > 0) show(cur - 1, true); });
+      next.addEventListener('click', () => { if (ASK && cur === 0) return; if (cur < steps.length - 1) show(cur + 1, false); });
+      back.addEventListener('click', () => { if (cur > (ASK ? 1 : 0)) show(cur - 1, true); });
+      window.__goStep = (n) => show(n, false);
       show(0, false);
     })();
 
